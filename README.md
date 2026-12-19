@@ -1,7 +1,7 @@
 # zsurpise
 A surprising ABAP program
 
-There's am obfuscated C program which does the rounds in December.
+There's an obfuscated C program which does the rounds in December.
 
 This is an attempt of similar logic using ABAP.
 
