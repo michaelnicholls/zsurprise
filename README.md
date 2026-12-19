@@ -1,4 +1,4 @@
-# zsurpise
+# zsurprise
 A surprising ABAP program
 
 There's an obfuscated C program which does the rounds in December.
