@@ -24,7 +24,11 @@ class lcl_j19 implementation.
   with = substring_before( val = d6 sub = ',' ) ).
  p99 = value #( base p99 ( substring_before( val = h66 sub = ',' ) ) ( substring_after( val = h66 sub = ','  ) )
  (  u4( o8 = g34 c9 = '' )  )  ).
- if g34 > 1. p99 = value #( base p99 ( u4( o8 = ( g34 - 1  ) c9 = 'X' ) ) ). endif.
+ data(p74) = g34 - 1.
+ do p74  times.
+
+  p99 = value #( base p99 ( u4( o8 = ( p74 + 1 - sy-index  ) c9 = 'X' ) ) ).
+ enddo.
  p99 = value #( base p99 (  ) ).
   endmethod.
 
