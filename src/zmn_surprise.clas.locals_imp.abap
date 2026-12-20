@@ -1,6 +1,3 @@
-*"* use this source file for the definition and implementation of
-*"* local helper classes, interface definitions and type
-*"* declarations
 class j19 definition .
 
   public section.
@@ -10,7 +7,7 @@ class j19 definition .
   CLASS-METHODS u8 RETURNING VALUE(k32) type i.
   protected section.
   class-methods j78 importing o99 type i
-  RETURNING VALUE(v66) type string.
+  RETURNING VALUE(v66) type string_table.
   class-methods u4 importing o8 type i c9 TYPE c RETURNING VALUE(q78) type string.
   CLASS-DATA e34 TYPE string_table.
   private section.
@@ -21,10 +18,10 @@ class j19 implementation.
   method g15.
 
 
-   data(d6) = j78( o99 = g34 ).
-  data(h66) = replace( val = cl_web_http_utility=>decode_base64(  encoded = conv string(  e34[ 1 ] ) ) sub = 'nth'
-  with = substring_before( val = d6 sub = ',' ) ).
- p99 = value #( base p99 ( substring_before( val = h66 sub = ',' ) ) ( substring_after( val = h66 sub = ','  ) )
+   data(d6) = j78( g34 ).
+   data(v4) = j78( 0 ).
+  data(h66) = replace( val = v4[ 1 ]   sub = 'nth'   with = d6[ 1 ]   ).
+ p99 = value #( base p99 ( h66  ) ( v4[ 2 ] )
  (  u4( o8 = g34 c9 = '' )  )  ).
  data(p74) = g34 - 1.
  do p74  times.
@@ -35,12 +32,12 @@ class j19 implementation.
   endmethod.
 
   METHOD j78.
-   v66 = cl_web_http_utility=>decode_base64( encoded = CONV string(  e34[ o99 + 1 ] ) ).
+   split cl_web_http_utility=>decode_base64( encoded = CONV string(  e34[ o99 + 1 ] ) ) at ',' into table v66.
   ENDMETHOD.
 
   method u4.
-  data(y7) = j78(  o99 = o8 ).
-   data(f9) = substring_after( val = y7  sub = ',' ).
+  data(y7) = j78(  o8 ).
+   data(f9) = y7[ 2 ].
    if c9 is initial or o8 <> 1.
    data(m7) = to_upper( f9+0(1) ) && f9+1 .
    else.
