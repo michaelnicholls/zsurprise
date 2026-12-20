@@ -1,7 +1,7 @@
 *"* use this source file for the definition and implementation of
 *"* local helper classes, interface definitions and type
 *"* declarations
-class lcl_j19 definition .
+class j19 definition .
 
   public section.
   class-METHODS g15 IMPORTING g34 type i
@@ -15,7 +15,7 @@ class lcl_j19 definition .
   private section.
   endclass.
 
-class lcl_j19 implementation.
+class j19 implementation.
 
   method g15.
 
