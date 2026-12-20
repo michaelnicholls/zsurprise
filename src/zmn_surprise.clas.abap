@@ -17,12 +17,12 @@ CLASS zmn_surprise IMPLEMENTATION.
 
 
   METHOD if_oo_adt_classrun~main.
-  do 12 times.
+  do j19=>u8( ) times.
   out->write( j19=>g15( g34 = sy-index ) ).
   enddo.
   ENDMETHOD.
   METHOD main.
-  do 12 times.
+  do j19=>u8(  ) times.
    data(g73) = j19=>g15(  g34 = sy-index ).
   loop at g73 into data(er81).
   " comment out the write statements on cloud ABAP

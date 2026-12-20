@@ -7,6 +7,7 @@ class j19 definition .
   class-METHODS g15 IMPORTING g34 type i
   RETURNING VALUE(p99) TYPE string_table.
   CLASS-METHODS class_constructor.
+  CLASS-METHODS u8 RETURNING VALUE(k32) type i.
   protected section.
   class-methods j78 importing o99 type i
   RETURNING VALUE(v66) type string.
@@ -62,7 +63,13 @@ class j19 implementation.
 ( `bmludGgsTmluZSBsYWRpZXMgZGFuY2luZw==` )
 ( `dGVudGgsVGVuIGxvcmRzIGEtbGVhcGluZw==` )
 ( `ZWxldmVudGgsRWxldmVuIHBpcGVycyBwaXBpbmc=` )
-( `dHdlbHRoLFR3ZWx2ZSBkcnVtbWVycyBkcnVtbWluZw==` )   ).
+( `dHdlbHRoLFR3ZWx2ZSBkcnVtbWVycyBkcnVtbWluZw==` )
+).
+
+  endmethod.
+
+  method u8.
+    k32 = lines( e34 ) - 1.
   endmethod.
 
 endclass.
