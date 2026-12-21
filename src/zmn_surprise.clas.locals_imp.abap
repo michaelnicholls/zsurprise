@@ -1,34 +1,22 @@
 class j19 definition .
 
   public section.
-  class-METHODS g15 IMPORTING g34 type i
-  RETURNING VALUE(p99) TYPE string_table.
+  class-METHODS g15 IMPORTING g34 type i   RETURNING VALUE(p99) TYPE string_table.
   CLASS-METHODS class_constructor.
   CLASS-METHODS u8 RETURNING VALUE(k32) type i.
   protected section.
-  class-methods j78 importing o99 type i
-  RETURNING VALUE(v66) type string_table.
+  class-methods j78 importing o99 type i   RETURNING VALUE(v66) type string_table.
   class-methods u4 importing o8 type i c9 TYPE c RETURNING VALUE(q78) type string.
   CLASS-DATA e34 TYPE string_table.
-  private section.
   endclass.
 
 class j19 implementation.
 
   method g15.
-
-
-   data(d6) = j78( g34 ).
-   data(v4) = j78( 0 ).
-  data(h66) = replace( val = v4[ 1 ]   sub = 'nth'   with = d6[ 1 ]   ).
- p99 = value #( base p99 ( h66  ) ( v4[ 2 ] )
- (  u4( o8 = g34 c9 = '' )  )  ).
- data(p74) = g34 - 1.
- do p74  times.
-
-  p99 = value #( base p99 ( u4( o8 = ( p74 + 1 - sy-index  ) c9 = 'X' ) ) ).
- enddo.
- p99 = value #( base p99 (  ) ).
+   data(d6) = j78( g34 ).    data(v4) = j78( 0 ).   data(h66) = replace( val = v4[ 1 ]   sub = 'nth'   with = d6[ 1 ]   ).
+   p99 = value #( base p99 ( h66  ) ( v4[ 2 ] )  (  u4( o8 = g34 c9 = '' )  )  ).
+ data(p74) = g34 - 1.  do p74  times.
+  p99 = value #( base p99 ( u4( o8 = ( p74 + 1 - sy-index  ) c9 = 'X' ) ) ).  enddo.  p99 = value #( base p99 (  ) ).
   endmethod.
 
   METHOD j78.
@@ -36,14 +24,9 @@ class j19 implementation.
   ENDMETHOD.
 
   method u4.
-  data(y7) = j78(  o8 ).
-   data(f9) = y7[ 2 ].
-   if c9 is initial or o8 <> 1.
-   data(m7) = to_upper( f9+0(1) ) && f9+1 .
-   else.
-   m7 = |And { f9 }|.
-   endif.
-    q78 = |{ m7 }|.
+  data(y7) = j78(  o8 ).    data(f9) = y7[ 2 ].
+   if c9 is initial or o8 <> 1.    data(m7) = to_upper( f9+0(1) ) && f9+1 .
+   else.    m7 = |And { f9 }|.    endif.     q78 = |{ m7 }|.
   endmethod.
 
   method class_constructor.
@@ -65,8 +48,6 @@ class j19 implementation.
 
   endmethod.
 
-  method u8.
-    k32 = lines( e34 ) - 1.
-  endmethod.
+  method u8.     k32 = lines( e34 ) - 1.   endmethod.
 
 endclass.
