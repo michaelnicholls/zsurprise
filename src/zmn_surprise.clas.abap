@@ -7,6 +7,7 @@ PRIVATE SECTION.
   CLASS-METHODS u8 RETURNING VALUE(k32) type i.
   class-methods j78 importing o99 type i   RETURNING VALUE(v66) type string_table.
   class-methods u4 importing o8 type i c9 TYPE c RETURNING VALUE(q78) type string.
+  CLASS-METHODS q6 importing p0 TYPE i RETURNING VALUE(x9) TYPE string.
   CLASS-DATA e34 TYPE string_table.
 ENDCLASS.
 
@@ -24,7 +25,7 @@ CLASS zmn_surprise IMPLEMENTATION.
 
   ENDMETHOD.
  method g15.
-   data(d6) = j78( g34 ).    data(v4) = j78( 0 ).   data(h66) = replace( val = v4[ 1 ]   sub = 'nth'   with = d6[ 1 ]   ).
+   data(d6) = j78( g34 ).    data(v4) = j78( 0 ).   data(h66) = replace( val = v4[ 1 ]   sub = q6( 1 )   with = d6[ 1 ]   ).
    p99 = value #( base p99 ( h66  ) ( v4[ 2 ] )  (  u4( o8 = g34 c9 = '' )  )  ).
  data(p74) = g34 - 1.  do p74  times.
   p99 = value #( base p99 ( u4( o8 = ( p74 + 1 - sy-index  ) c9 = 'X' ) ) ).  enddo.  p99 = value #( base p99 (  ) ).
@@ -36,7 +37,7 @@ CLASS zmn_surprise IMPLEMENTATION.
   method u4.
   data(y7) = j78(  o8 ).    data(f9) = y7[ 2 ].
    if c9 is initial or o8 <> 1.    data(m7) = to_upper( f9+0(1) ) && f9+1 .
-   else.    m7 = |And { f9 }|.    endif.     q78 = |{ m7 }|.
+   else.    m7 = |{ q6( 2 ) } { f9 }|.    endif.     q78 = |{ m7 }|.
   endmethod.
 
   method class_constructor.
@@ -54,9 +55,15 @@ CLASS zmn_surprise IMPLEMENTATION.
 ( `dGVudGgsVGVuIGxvcmRzIGEtbGVhcGluZw==` )
 ( `ZWxldmVudGgsRWxldmVuIHBpcGVycyBwaXBpbmc=` )
 ( `dHdlbHRoLFR3ZWx2ZSBkcnVtbWVycyBkcnVtbWluZw==` )
+(  `bnRoLEFuZA==` )
 ).
 
   endmethod.
 
-  method u8.     k32 = lines( e34 ) - 1.   endmethod.
+  method u8.     k32 = lines( e34 ) - 2.   endmethod.
+  METHOD q6.
+  data(j8) = j78( lines( e34 ) - 1 ).
+  x9 = j8[ p0 ].
+  ENDMETHOD.
+
 ENDCLASS.
