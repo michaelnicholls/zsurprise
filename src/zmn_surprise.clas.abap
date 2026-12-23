@@ -11,16 +11,13 @@ PRIVATE SECTION.
   CLASS-DATA e34 TYPE string_table.
 ENDCLASS.
 
-
-
 CLASS zmn_surprise IMPLEMENTATION.
-
 
   METHOD if_oo_adt_classrun~main.
   do u8( ) times.   out->write( g15( sy-index ) ).   enddo.
   ENDMETHOD.
   METHOD main.
-   " uncomment when on-premise
+   " uncomment next line when on-premise
    " do u8(  ) times.    data(g73) = g15(  sy-index ).  loop at g73 into data(er81).  write: / er81. endloop. write: /. enddo.
 
   ENDMETHOD.
@@ -33,13 +30,11 @@ CLASS zmn_surprise IMPLEMENTATION.
     METHOD j78.
    split cl_web_http_utility=>decode_base64( encoded = CONV string(  e34[ o99 + 1 ] ) ) at ',' into table v66.
   ENDMETHOD.
-
   method u4.
   data(y7) = j78(  o8 ).    data(f9) = y7[ 2 ].
    if c9 is initial or o8 <> 1.    data(m7) = to_upper( f9+0(1) ) && f9+1 .
    else.    m7 = |{ q6( 2 ) } { f9 }|.    endif.     q78 = |{ m7 }|.
   endmethod.
-
   method class_constructor.
     e34 = value #(
  ( `T24gdGhlIG50aCBkYXkgb2YgQ2hyaXN0bWFzLE15IHRydWUgbG92ZSBnYXZlIHRvIG1l` )
@@ -59,11 +54,7 @@ CLASS zmn_surprise IMPLEMENTATION.
 ).
 
   endmethod.
-
   method u8.     k32 = lines( e34 ) - 2.   endmethod.
-  METHOD q6.
-  data(j8) = j78( lines( e34 ) - 1 ).
-  x9 = j8[ p0 ].
-  ENDMETHOD.
+  METHOD q6.   data(j8) = j78( lines( e34 ) - 1 ).   x9 = j8[ p0 ].   ENDMETHOD.
 
 ENDCLASS.
