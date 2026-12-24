@@ -51,7 +51,7 @@ CLASS zmn_surprise IMPLEMENTATION.
 ( `bmludGgsTmluZSBsYWRpZXMgZGFuY2luZw==` )
 ( `dGVudGgsVGVuIGxvcmRzIGEtbGVhcGluZw==` )
 ( `ZWxldmVudGgsRWxldmVuIHBpcGVycyBwaXBpbmc=` )
-( `dHdlbHRoLFR3ZWx2ZSBkcnVtbWVycyBkcnVtbWluZw==` )
+( `dHdlbGZ0aCxUd2VsdmUgZHJ1bW1lcnMgZHJ1bW1pbmc=` )
 (  `bnRoLEFuZCxUaGUgMTIgZGF5cyBvZiBDaHJpc3RtYXM=` )
 ).
 
